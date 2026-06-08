@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPA Phonemic Chart – Stranger Things Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Oswald:wght@300;400;600;700&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-dark: #e7d3aa;
+  --bg-wall: #d8b98a;
+  --bg-paper: #f5eedc;
+  --bg-paper2: #ede5cc;
+  --red-neon: #ff2222;
+  --red-glow: rgba(255,34,34,0.35);
+  --yellow-neon: #ffcc00;
+  --yellow-glow: rgba(255,204,0,0.3);
+  --blue-neon: #22aaff;
+  --blue-glow: rgba(34,170,255,0.25);
+  --orange-neon: #ff8800;
+  --green-dim: #2a5a2a;
+  --border-ink: #3a2a10;
+  --text-dark: #1a0d00;
+  --text-red: #cc1111;
+  --vowel-bg: #e8f0f5;
+  --vowel-diph-bg: #d8e8f0;
+  --cons-bg: #fef8e4;
+  --cons-border: #c8a000;
+  --cell-h: 108px;
+}
+
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+  background: var(--bg-dark);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(255,255,255,0.015) 28px, rgba(255,255,255,0.015) 29px),
+    repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(255,255,255,0.015) 28px, rgba(255,255,255,0.015) 29px);
+  min-height: 100vh;
+  padding: 0;
+  font-family: 'Special Elite', cursive;
+  overflow-x: hidden;
+}
+
+/* ===================== POSTER FRAME ===================== */
+.poster {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255,204,0,0.12), transparent 18%),
+    radial-gradient(circle at 40% 15%, rgba(255,80,80,0.10), transparent 18%),
+    radial-gradient(circle at 65% 18%, rgba(34,170,255,0.10), transparent 18%),
+    radial-gradient(circle at 85% 22%, rgba(255,204,0,0.12), transparent 18%);
+
+  max-width: 1300px;
+  margin: 0 auto;
+  background: var(--bg-wall);
+  border: 4px solid #2a1a08;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 60px rgba(255,34,34,0.25),
+    0 0 120px rgba(255,34,34,0.1),
+    inset 0 0 200px rgba(0,0,0,0.6);
+}
+
+/* Brick pattern overlay */
+.poster::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px, transparent 24px,
+      rgba(0,0,0,0.15) 24px, rgba(0,0,0,0.15) 26px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px, transparent 48px,
+      rgba(0,0,0,0.08) 48px, rgba(0,0,0,0.08) 50px
+    );
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Red atmospheric vignette */
+.poster::after {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,34,34,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 50% 100%, rgba(255,34,34,0.06) 0%, transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+.poster-inner {
+  position: relative;
+  z-index: 1;
+  padding: 0 18px 18px;
+}
+
+/* ===================== STRING LIGHTS ===================== */
+.string-lights-bar {
+  width: 100%;
+  padding: 0;
+  display: block;
+  position: relative;
+}
+
+.string-lights-bar svg {
+  display: block;
+  width: 100%;
+  height: 52px;
+}
+
+@keyframes flicker1 { 0%,100%{opacity:1} 45%{opacity:0.2} 55%{opacity:1} 80%{opacity:0.7} }
+@keyframes flicker2 { 0%,100%{opacity:1} 20%{opacity:0.5} 60%{opacity:0.1} 70%{opacity:1} }
+@keyframes flicker3 { 0%,100%{opacity:0.9} 35%{opacity:0.3} 65%{opacity:1} }
+@keyframes flicker4 { 0%,100%{opacity:1} 10%{opacity:0.6} 50%{opacity:0.2} 80%{opacity:0.9} }
+
+.fl1 { animation: flicker1 2.8s infinite; }
+.fl2 { animation: flicker2 3.5s infinite; }
+.fl3 { animation: flicker3 4.1s infinite; }
+.fl4 { animation: flicker4 2.2s infinite; }
+.fl5 { animation: flicker1 5s infinite 1s; }
+.fl6 { animation: flicker3 3.2s infinite 0.7s; }
+.fl7 { animation: flicker2 6s infinite 1.4s; }
+.fl8 { animation: flicker4 2.9s infinite 0.3s; }
+.fl9 { animation: flicker1 4.5s infinite 2s; }
+.fl10{ animation: flicker3 3.8s infinite 1.8s; }
+.fl11{ animation: flicker2 5.2s infinite 0.5s; }
+.fl12{ animation: flicker4 3.1s infinite 2.5s; }
+
+/* ===================== HEADER ===================== */
+.header {
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px 12px;
+  border-bottom: 3px solid rgba(255,34,34,0.4);
+  margin-bottom: 12px;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.header-center { text-align: center; }
+
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.stamp-badge {
+  background: var(--red-neon);
+  color: white;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  padding: 3px 8px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  box-shadow: 0 0 12px var(--red-glow);
+}
+
+.hawkins-label {
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  color: var(--yellow-neon);
+  text-shadow: 0 0 10px var(--yellow-glow);
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+}
+
+.dept-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.58rem;
+  color: #aaa;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* MAIN TITLE */
+.main-title {
+  font-family: 'Creepster', cursive;
+  font-size: 3.8rem;
+  color: var(--bg-paper);
+  line-height: 0.95;
+  text-shadow:
+    0 0 20px var(--red-glow),
+    0 0 40px rgba(255,34,34,0.2),
+    3px 3px 0 rgba(0,0,0,0.5);
+  letter-spacing: 0.04em;
+}
+
+.main-title span {
+  color: var(--red-neon);
+  text-shadow:
+    0 0 15px var(--red-glow),
+    0 0 30px rgba(255,34,34,0.4);
+}
+
+.subtitle-line {
+  font-family: 'VT323', monospace;
+  font-size: 1.3rem;
+  color: var(--yellow-neon);
+  letter-spacing: 0.3em;
+  text-shadow: 0 0 10px var(--yellow-glow);
+  margin-top: 2px;
+}
+
+.phonemes-count {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.72rem;
+  color: #333;
+  letter-spacing: 0.2em;
+  margin-top: 4px;
+}
+
+/* LEGEND */
+.legend-box {
+  background: rgba(255,245,220,0.95);
+  border: 1px solid rgba(255,204,0,0.3);
+  padding: 8px 12px;
+  border-radius: 3px;
+}
+
+.legend-title {
+  font-family: 'VT323', monospace;
+  font-size: 1rem;
+  color: var(--yellow-neon);
+  letter-spacing: 0.15em;
+  margin-bottom: 4px;
+  text-shadow: 0 0 8px var(--yellow-glow);
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: #333;
+}
+
+.ldot {
+  width: 16px; height: 16px; border-radius: 50%;
+  display: inline-block; flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.ldot-v { background: #3399ff; box-shadow: 0 0 8px rgba(51,153,255,0.5); }
+.ldot-u { background: #888; }
+
+/* ===================== CHART SECTION ===================== */
+.chart-section {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.section-tab {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 14px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+}
+
+.tab-vowel {
+  background: rgba(34,170,255,0.15);
+  color: var(--blue-neon);
+  border: 1px solid rgba(34,170,255,0.3);
+  text-shadow: 0 0 10px var(--blue-glow);
+}
+
+.tab-cons {
+  background: rgba(255,204,0,0.12);
+  color: var(--yellow-neon);
+  border: 1px solid rgba(255,204,0,0.3);
+  text-shadow: 0 0 10px var(--yellow-glow);
+}
+
+.chart-body { flex: 1; }
+
+/* Group header row */
+.group-header-row {
+  display: grid;
+  grid-template-columns: repeat(4,1fr) repeat(3,1fr);
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+}
+
+.gh {
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 5px 4px;
+}
+
+.gh-mono {
+  grid-column: span 4;
+  background: rgba(34,170,255,0.12);
+  color: var(--blue-neon);
+  border-right: 2px solid rgba(255,255,255,0.1);
+}
+
+.gh-diph {
+  grid-column: span 3;
+  background: rgba(34,170,255,0.06);
+  color: #88ccff;
+}
+
+/* ===================== VOWEL GRID ===================== */
+.vowel-row {
+  display: grid;
+  grid-template-columns: repeat(4,1fr) repeat(3,1fr);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+/* ===================== CONSONANT GRID ===================== */
+.cons-row {
+  display: grid;
+  grid-template-columns: repeat(8,1fr);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+/* ===================== CELL ===================== */
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 3px 6px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  min-height: var(--cell-h);
+  gap: 2px;
+  position: relative;
+  transition: background 0.25s, box-shadow 0.25s;
+  cursor: default;
+}
+
+.cell:hover {
+  z-index: 10;
+  box-shadow: inset 0 0 20px rgba(255,34,34,0.12), 0 0 15px rgba(255,34,34,0.15);
+}
+
+/* Vowel cells */
+.vc { background: rgba(220,235,245,0.95); }
+.vc:hover { background: rgba(205,225,240,1); }
+
+/* Diphthong border */
+.diph-start { border-left: 2px solid rgba(34,170,255,0.4); }
+
+/* Consonant cells */
+.cc { background: rgba(255,245,210,0.96); }
+.cc:hover { background: rgba(250,235,180,1); }
+
+/* Voiced / Unvoiced */
+.voiced .ipa-sym { color: #55bbff; text-shadow: 0 0 12px rgba(85,187,255,0.6); }
+.unvoiced .ipa-sym { color: #cccccc; }
+
+/* For consonants */
+.cc.voiced .ipa-sym { color: #ff6644; text-shadow: 0 0 12px rgba(255,100,68,0.5); }
+.cc.unvoiced .ipa-sym { color: #dddddd; }
+
+.cell-emoji {
+  font-size: 1.65rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5));
+  flex-shrink: 0;
+}
+
+.ipa-sym {
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cell-word {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #2f2415;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.cell-word .hl {
+  text-decoration: underline;
+  text-decoration-color: var(--yellow-neon);
+  color: var(--yellow-neon);
+  font-weight: 700;
+}
+
+.cell-trans {
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 0.58rem;
+  color: #3a2200;
+  line-height: 1;
+}
+
+/* Diphthong separator line inside the vowel grid */
+.vowel-row .cell:nth-child(5) { border-left: 2px solid rgba(34,170,255,0.4); }
+
+/* ===================== AVATAR SECTION ===================== */
+.avatar-section {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 10px 10px;
+  border-top: 2px solid rgba(255,34,34,0.3);
+  margin-top: 10px;
+  position: relative;
+}
+
+.avatar-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,34,34,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Alphabet wall on the left */
+.alpha-wall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 380px;
+}
+
+.alpha-letter {
+  font-family: 'Special Elite', cursive;
+  font-size: 0.85rem;
+  color: #3a2a10;
+  text-shadow: 0 0 6px rgba(255,200,100,0.3);
+  width: 22px;
+  text-align: center;
+  position: relative;
+}
+
+.alpha-letter.lit-r {
+  color: #ff2222;
+  text-shadow: 0 0 12px rgba(255,34,34,0.8), 0 0 20px rgba(255,34,34,0.4);
+}
+.alpha-letter.lit-y {
+  color: var(--yellow-neon);
+  text-shadow: 0 0 12px rgba(255,204,0,0.8), 0 0 20px rgba(255,204,0,0.4);
+}
+.alpha-letter.lit-b {
+  color: #22aaff;
+  text-shadow: 0 0 12px rgba(34,170,255,0.8), 0 0 20px rgba(34,170,255,0.4);
+}
+.alpha-letter.lit-g {
+  color: #44ff44;
+  text-shadow: 0 0 12px rgba(68,255,68,0.8), 0 0 20px rgba(68,255,68,0.4);
+}
+
+/* The actual AVATAR */
+.avatar-frame-outer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.polaroid {
+  background: #f5eedc;
+  padding: 10px 10px 32px;
+  box-shadow:
+    0 0 0 2px #3a2a10,
+    0 8px 30px rgba(0,0,0,0.7),
+    0 0 40px rgba(255,34,34,0.2);
+  transform: rotate(-2deg);
+  position: relative;
+}
+
+.polaroid-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 16px;
+  background: rgba(255,204,0,0.5);
+  border-radius: 2px;
+}
+
+.polaroid-caption {
+  position: absolute;
+  bottom: 6px;
+  left: 0; right: 0;
+  text-align: center;
+  font-family: 'Special Elite', cursive;
+  font-size: 0.6rem;
+  color: #3a2a10;
+}
+
+/* RIGHT side: credits + footer info */
+.credits-panel {
+  text-align: right;
+}
+
+.credits-title {
+  font-family: 'VT323', monospace;
+  font-size: 1.5rem;
+  color: var(--yellow-neon);
+  text-shadow: 0 0 10px var(--yellow-glow);
+  letter-spacing: 0.15em;
+}
+
+.credits-line {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.65rem;
+  color: #aaa;
+  letter-spacing: 0.1em;
+  margin: 2px 0;
+}
+
+.upside-down-text {
+  font-family: 'Creepster', cursive;
+  font-size: 0.9rem;
+  color: var(--red-neon);
+  text-shadow: 0 0 10px var(--red-glow);
+  display: inline-block;
+  transform: scaleY(-1);
+  opacity: 0.7;
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+}
+
+/* ===================== FOOTER STRIP ===================== */
+.footer-strip {
+  background: rgba(0,0,0,0.7);
+  border-top: 2px solid rgba(255,34,34,0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 20px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: #666;
+}
+
+.footer-brand {
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  color: var(--red-neon);
+  text-shadow: 0 0 10px var(--red-glow);
+  letter-spacing: 0.2em;
+}
+
+/* Neon separator line */
+.neon-sep {
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--red-neon) 15%,
+    var(--yellow-neon) 40%,
+    var(--blue-neon) 60%,
+    var(--red-neon) 85%,
+    transparent 100%);
+  opacity: 0.5;
+  margin: 6px 0;
+  box-shadow: 0 0 8px rgba(255,34,34,0.3);
+}
+
+/* Particle dots scattered */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+</style>
+</head>
+<body>
+<div class="poster">
+
+<!-- ===== STRING LIGHTS TOP ===== -->
+<div class="string-lights-bar">
+<svg viewBox="0 0 1300 52" preserveAspectRatio="none">
+  <!-- Wire -->
+  <path d="M0,12 Q54,28 108,12 Q162,28 216,12 Q270,28 324,12 Q378,28 432,12 Q486,28 540,12 Q594,28 648,12 Q702,28 756,12 Q810,28 864,12 Q918,28 972,12 Q1026,28 1080,12 Q1134,28 1188,12 Q1245,28 1300,12"
+        stroke="#555" stroke-width="2" fill="none"/>
+  <!-- 12 bulbs with letters -->
+  <g class="fl1"><rect x="50" y="22" width="16" height="10" rx="1" fill="#666"/><ellipse cx="58" cy="38" rx="9" ry="7" fill="#ff2222"/><text x="58" y="41" text-anchor="middle" font-size="8" fill="white" font-family="serif">R</text></g>
+  <g class="fl2"><rect x="157" y="22" width="16" height="10" rx="1" fill="#666"/><ellipse cx="165" cy="38" rx="9" ry="7" fill="#ffcc00"/><text x="165" y="41" text-anchor="middle" font-size="8" fill="#333" font-family="serif">I</text></g>
+  <g class="fl3"><rect x="263" y="22" width="16" height="10" rx="1" fill="#666"/><ellipse cx="271" cy="38" rx="9" ry="7" fill="#22aaff"/><text x="271" y="41" text-anchor="middle" font-size="8" fill="white" font-family="serif">G</text></g>
+  <g class="fl8"><rect x="370" y="22" width="16" height="10" rx="1" fill="#666"/><ellipse cx="378" cy="38" rx="9" ry="7" fill="#ff6600"/><text x="378" y="41" text-anchor="middle" font-size="8" fill="white" font-family="serif">H</text></g>
+  <g class="fl4"><rect x="477" y="22" width="16" height="10" rx="1" fill="#666"/><ellipse cx="485" cy="38" rx="9" ry="7" fill="#ff2222"/><text x="485" y="41" text-anchor="middle" font-size="8" fill="white" font-family="serif">T</text></g>
+  <g class="fl5"><rect x="584" y="22" width="16" height="10" rx="1" fill="#666"/><ellipse cx="592" cy="38" rx="9" ry="7" fill="#44ff44"/><text x="592" y="41" text-anchor="middle" font-size="8" fill="#1a2a1a" font-family="serif">H</text></g>
+  <g class="fl6"><rect x="690" y="22" width="16" height="10" rx="1" fill="#666"/><ellipse cx="698" cy="38" rx="9" ry="7" fill="#ffcc00"/><text x="698" y="41" text-anchor="middle" font-size="8" fill="#333" font-family="serif">E</text></g>
+  <g class="fl7"><rect x="797" y="22" width="16" height="10" rx="1" fill="#666"/><ellipse cx="805" cy="38" rx="9" ry="7" fill="#22aaff"/><text x="805" y="41" text-anchor="middle" font-size="8" fill="white" font-family="serif">R</text></g>
+  <g class="fl9"><rect x="903" y="22" width="16" height="10" rx="1" fill="#666"/><ellipse cx="911" cy="38" rx="9" ry="7" fill="#ff2222"/><text x="911" y="41" text-anchor="middle" font-size="8" fill="white" font-family="serif">E</text></g>
+  <g class="fl10"><rect x="1010" y="22" width="16" height="10" rx="1" fill="#666"/><ellipse cx="1018" cy="38" rx="9" ry="7" fill="#ff6600"/><text x="1018" y="41" text-anchor="middle" font-size="8" fill="white" font-family="serif">!</text></g>
+  <g class="fl11"><rect x="1116" y="22" width="16" height="10" rx="1" fill="#666"/><ellipse cx="1124" cy="38" rx="9" ry="7" fill="#44ff44"/><text x="1124" y="41" text-anchor="middle" font-size="8" fill="#1a2a1a" font-family="serif">★</text></g>
+  <g class="fl12"><rect x="1223" y="22" width="16" height="10" rx="1" fill="#666"/><ellipse cx="1231" cy="38" rx="9" ry="7" fill="#ffcc00"/><text x="1231" y="41" text-anchor="middle" font-size="8" fill="#333" font-family="serif">☽</text></g>
+</svg>
+</div>
+
+<div class="poster-inner">
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <div class="header-left">
+    <div class="stamp-badge">★ Classified – Level 11 ★</div>
+    <div class="hawkins-label">HAWKINS MIDDLE SCHOOL<br>& BEYOND</div>
+    <div class="dept-label">Dept. of English Pronunciation</div>
+    <div class="dept-label" style="color:#888;margin-top:2px;">Hawkins, Indiana · Est. 1983</div>
+    <!-- Flashlight SVG -->
+    <svg width="60" height="28" viewBox="0 0 80 28" style="margin-top:4px">
+      <rect x="30" y="6" width="46" height="16" rx="4" fill="#555"/>
+      <polygon points="0,4 30,8 30,20 0,24" fill="#888"/>
+      <rect x="4" y="10" width="20" height="8" rx="2" fill="#ffcc00" opacity="0.4"/>
+      <ellipse cx="0" cy="14" rx="6" ry="12" fill="rgba(255,204,0,0.15)"/>
+      <circle cx="54" cy="14" r="5" fill="#444"/>
+      <circle cx="54" cy="14" r="3" fill="#ffcc00" opacity="0.7"/>
+    </svg>
+  </div>
+
+  <div class="header-center">
+    <div class="main-title">IPA<br><span>Phonemic</span><br>Chart</div>
+    <div class="subtitle-line">☽ STRANGER THINGS EDITION ☾</div>
+    <div class="phonemes-count">THE 44 PHONEMES OF RECEIVED PRONUNCIATION · ADRIAN UNDERHILL LAYOUT</div>
+    <div class="neon-sep" style="margin:8px auto;max-width:400px;"></div>
+    <div style="font-family:'VT323',monospace;font-size:0.95rem;color:rgba(255,255,255,0.4);letter-spacing:0.15em;">
+      "In the Upside Down, every sound matters."
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="legend-box">
+      <div class="legend-title">◈ KEY</div>
+      <div class="legend-row"><span class="ldot ldot-v"></span>VOICED</div>
+      <div class="legend-row"><span class="ldot ldot-u"></span>UNVOICED</div>
+    </div>
+    <!-- Cassette tape -->
+    <svg width="90" height="55" viewBox="0 0 90 55" style="margin-top:8px;opacity:0.7">
+      <rect x="2" y="4" width="86" height="47" rx="6" fill="#222" stroke="#555" stroke-width="1.5"/>
+      <rect x="10" y="12" width="70" height="28" rx="3" fill="#333" stroke="#666" stroke-width="1"/>
+      <circle cx="28" cy="26" r="10" fill="#1a1a1a" stroke="#555" stroke-width="1"/>
+      <circle cx="62" cy="26" r="10" fill="#1a1a1a" stroke="#555" stroke-width="1"/>
+      <circle cx="28" cy="26" r="4" fill="#444" stroke="#777" stroke-width="0.5"/>
+      <circle cx="62" cy="26" r="4" fill="#444" stroke="#777" stroke-width="0.5"/>
+      <rect x="34" y="20" width="22" height="12" rx="2" fill="#2a2a2a" stroke="#555" stroke-width="0.5"/>
+      <text x="45" y="30" text-anchor="middle" font-size="5.5" fill="#ffcc00" font-family="monospace" letter-spacing="0.5">IPA MIX</text>
+      <rect x="6" y="44" width="78" height="4" rx="2" fill="#1a1a1a"/>
+    </svg>
+    <div class="dept-label" style="color:#666;font-size:0.55rem;text-align:right;">Adapted from EnglishClub.com</div>
+  </div>
+</div>
+
+<div class="neon-sep"></div>
+
+<!-- ===== VOWELS ===== -->
+<div class="chart-section">
+  <div class="section-tab tab-vowel">VOWELS</div>
+  <div class="chart-body">
+    <!-- Group headers -->
+    <div class="group-header-row">
+      <div class="gh gh-mono">MONOPHTHONGS</div>
+      <div class="gh gh-diph">DIPHTHONGS</div>
+    </div>
+
+    <!-- ROW 1: iː ɪ ʊ uː | ɪə eɪ -->
+    <div class="vowel-row">
+      <!-- 1. iː sheep -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">🐑</span>
+        <span class="ipa-sym">iː</span>
+        <span class="cell-word"><span class="hl">sh</span>eep</span>
+        <span class="cell-trans">/ʃiːp/</span>
+      </div>
+      <!-- 2. ɪ ship -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">🚢</span>
+        <span class="ipa-sym">ɪ</span>
+        <span class="cell-word"><span class="hl">sh</span>ip</span>
+        <span class="cell-trans">/ʃɪp/</span>
+      </div>
+      <!-- 3. ʊ good -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">👍</span>
+        <span class="ipa-sym">ʊ</span>
+        <span class="cell-word">g<span class="hl">oo</span>d</span>
+        <span class="cell-trans">/ɡʊd/</span>
+      </div>
+      <!-- 4. uː shoot -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">🏹</span>
+        <span class="ipa-sym">uː</span>
+        <span class="cell-word"><span class="hl">sh</span>oot</span>
+        <span class="cell-trans">/ʃuːt/</span>
+      </div>
+      <!-- 5. ɪə here -->
+      <div class="cell vc voiced diph-start">
+        <span class="cell-emoji">👂</span>
+        <span class="ipa-sym">ɪə</span>
+        <span class="cell-word">h<span class="hl">ere</span></span>
+        <span class="cell-trans">/hɪə/</span>
+      </div>
+      <!-- 6. eɪ wait -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">⏳</span>
+        <span class="ipa-sym">eɪ</span>
+        <span class="cell-word">w<span class="hl">ai</span>t</span>
+        <span class="cell-trans">/weɪt/</span>
+      </div>
+      <!-- EMPTY slot to keep 7-col layout (eɪ is last diphthong in row 1) -->
+      <!-- We need a spacer cell for layout balance (chart has 4 mono + 3 diph = 7 cols) -->
+      <!-- Actually eɪ is only the 2nd diphthong; the 3rd row of diphthongs is blank here -->
+      <div class="cell vc" style="background:rgba(10,20,35,0.4);border:none;"></div>
+    </div>
+
+    <!-- ROW 2: e ə ɜː ɔː | ʊə ɔɪ əʊ -->
+    <div class="vowel-row">
+      <!-- 7. e bed -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">🛏️</span>
+        <span class="ipa-sym">e</span>
+        <span class="cell-word">b<span class="hl">e</span>d</span>
+        <span class="cell-trans">/bed/</span>
+      </div>
+      <!-- 8. ə teacher -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">📚</span>
+        <span class="ipa-sym">ə</span>
+        <span class="cell-word">teach<span class="hl">er</span></span>
+        <span class="cell-trans">/ˈtiːtʃə/</span>
+      </div>
+      <!-- 9. ɜː bird -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">🐦</span>
+        <span class="ipa-sym">ɜː</span>
+        <span class="cell-word">b<span class="hl">ir</span>d</span>
+        <span class="cell-trans">/bɜːd/</span>
+      </div>
+      <!-- 10. ɔː door -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">🚪</span>
+        <span class="ipa-sym">ɔː</span>
+        <span class="cell-word">d<span class="hl">oor</span></span>
+        <span class="cell-trans">/dɔː/</span>
+      </div>
+      <!-- 11. ʊə tourist -->
+      <div class="cell vc voiced diph-start">
+        <span class="cell-emoji">🧳</span>
+        <span class="ipa-sym">ʊə</span>
+        <span class="cell-word">t<span class="hl">ourist</span></span>
+        <span class="cell-trans">/ˈtʊərɪst/</span>
+      </div>
+      <!-- 12. ɔɪ boy -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">👦</span>
+        <span class="ipa-sym">ɔɪ</span>
+        <span class="cell-word">b<span class="hl">oy</span></span>
+        <span class="cell-trans">/bɔɪ/</span>
+      </div>
+      <!-- 13. əʊ show -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">🎭</span>
+        <span class="ipa-sym">əʊ</span>
+        <span class="cell-word"><span class="hl">sh</span>ow</span>
+        <span class="cell-trans">/ʃəʊ/</span>
+      </div>
+    </div>
+
+    <!-- ROW 3: æ ʌ ɑː ɒ | eə aɪ aʊ -->
+    <div class="vowel-row" style="border-bottom:none;">
+      <!-- 14. æ cat -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">🐱</span>
+        <span class="ipa-sym">æ</span>
+        <span class="cell-word">c<span class="hl">a</span>t</span>
+        <span class="cell-trans">/kæt/</span>
+      </div>
+      <!-- 15. ʌ up -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">⬆️</span>
+        <span class="ipa-sym">ʌ</span>
+        <span class="cell-word"><span class="hl">u</span>p</span>
+        <span class="cell-trans">/ʌp/</span>
+      </div>
+      <!-- 16. ɑː far -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">⭐</span>
+        <span class="ipa-sym">ɑː</span>
+        <span class="cell-word">f<span class="hl">ar</span></span>
+        <span class="cell-trans">/fɑː/</span>
+      </div>
+      <!-- 17. ɒ on -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">💡</span>
+        <span class="ipa-sym">ɒ</span>
+        <span class="cell-word"><span class="hl">o</span>n</span>
+        <span class="cell-trans">/ɒn/</span>
+      </div>
+      <!-- 18. eə hair -->
+      <div class="cell vc voiced diph-start">
+        <span class="cell-emoji">💇</span>
+        <span class="ipa-sym">eə</span>
+        <span class="cell-word">h<span class="hl">air</span></span>
+        <span class="cell-trans">/heə/</span>
+      </div>
+      <!-- 19. aɪ my -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">☀️</span>
+        <span class="ipa-sym">aɪ</span>
+        <span class="cell-word">m<span class="hl">y</span></span>
+        <span class="cell-trans">/maɪ/</span>
+      </div>
+      <!-- 20. aʊ cow -->
+      <div class="cell vc voiced">
+        <span class="cell-emoji">🐄</span>
+        <span class="ipa-sym">aʊ</span>
+        <span class="cell-word">c<span class="hl">ow</span></span>
+        <span class="cell-trans">/kaʊ/</span>
+      </div>
+    </div>
+
+  </div><!-- /chart-body vowels -->
+</div><!-- /chart-section vowels -->
+
+<div class="neon-sep"></div>
+
+<!-- ===== CONSONANTS ===== -->
+<div class="chart-section">
+  <div class="section-tab tab-cons">CONSONANTS</div>
+  <div class="chart-body">
+
+    <!-- ROW 1: p b t d tʃ dʒ k g -->
+    <div class="cons-row">
+      <!-- 21. p pea – UNVOICED -->
+      <div class="cell cc unvoiced">
+        <span class="cell-emoji">🫛</span>
+        <span class="ipa-sym">p</span>
+        <span class="cell-word"><span class="hl">p</span>ea</span>
+        <span class="cell-trans">/piː/</span>
+      </div>
+      <!-- 22. b boat – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">⛵</span>
+        <span class="ipa-sym">b</span>
+        <span class="cell-word"><span class="hl">b</span>oat</span>
+        <span class="cell-trans">/bəʊt/</span>
+      </div>
+      <!-- 23. t tea – UNVOICED -->
+      <div class="cell cc unvoiced">
+        <span class="cell-emoji">🍵</span>
+        <span class="ipa-sym">t</span>
+        <span class="cell-word"><span class="hl">t</span>ea</span>
+        <span class="cell-trans">/tiː/</span>
+      </div>
+      <!-- 24. d dog – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">🐕</span>
+        <span class="ipa-sym">d</span>
+        <span class="cell-word"><span class="hl">d</span>og</span>
+        <span class="cell-trans">/dɒɡ/</span>
+      </div>
+      <!-- 25. tʃ cheese – UNVOICED -->
+      <div class="cell cc unvoiced">
+        <span class="cell-emoji">🧀</span>
+        <span class="ipa-sym">tʃ</span>
+        <span class="cell-word"><span class="hl">ch</span>eese</span>
+        <span class="cell-trans">/tʃiːz/</span>
+      </div>
+      <!-- 26. dʒ June – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">📅</span>
+        <span class="ipa-sym">dʒ</span>
+        <span class="cell-word"><span class="hl">J</span>une</span>
+        <span class="cell-trans">/dʒuːn/</span>
+      </div>
+      <!-- 27. k car – UNVOICED -->
+      <div class="cell cc unvoiced">
+        <span class="cell-emoji">🚗</span>
+        <span class="ipa-sym">k</span>
+        <span class="cell-word"><span class="hl">c</span>ar</span>
+        <span class="cell-trans">/kɑː/</span>
+      </div>
+      <!-- 28. g go – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">🚦</span>
+        <span class="ipa-sym">g</span>
+        <span class="cell-word"><span class="hl">g</span>o</span>
+        <span class="cell-trans">/ɡəʊ/</span>
+      </div>
+    </div>
+
+    <!-- ROW 2: f v θ ð s z ʃ ʒ -->
+    <div class="cons-row">
+      <!-- 29. f fly – UNVOICED -->
+      <div class="cell cc unvoiced">
+        <span class="cell-emoji">🦋</span>
+        <span class="ipa-sym">f</span>
+        <span class="cell-word"><span class="hl">f</span>ly</span>
+        <span class="cell-trans">/flaɪ/</span>
+      </div>
+      <!-- 30. v video – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">📹</span>
+        <span class="ipa-sym">v</span>
+        <span class="cell-word"><span class="hl">v</span>ideo</span>
+        <span class="cell-trans">/ˈvɪdiəʊ/</span>
+      </div>
+      <!-- 31. θ think – UNVOICED -->
+      <div class="cell cc unvoiced">
+        <span class="cell-emoji">🤔</span>
+        <span class="ipa-sym">θ</span>
+        <span class="cell-word"><span class="hl">th</span>ink</span>
+        <span class="cell-trans">/θɪŋk/</span>
+      </div>
+      <!-- 32. ð this – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">👉</span>
+        <span class="ipa-sym">ð</span>
+        <span class="cell-word"><span class="hl">th</span>is</span>
+        <span class="cell-trans">/ðɪs/</span>
+      </div>
+      <!-- 33. s see – UNVOICED -->
+      <div class="cell cc unvoiced">
+        <span class="cell-emoji">👁️</span>
+        <span class="ipa-sym">s</span>
+        <span class="cell-word"><span class="hl">s</span>ee</span>
+        <span class="cell-trans">/siː/</span>
+      </div>
+      <!-- 34. z zoo – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">🦁</span>
+        <span class="ipa-sym">z</span>
+        <span class="cell-word"><span class="hl">z</span>oo</span>
+        <span class="cell-trans">/zuː/</span>
+      </div>
+      <!-- 35. ʃ shall – UNVOICED -->
+      <div class="cell cc unvoiced">
+        <span class="cell-emoji">🤫</span>
+        <span class="ipa-sym">ʃ</span>
+        <span class="cell-word"><span class="hl">sh</span>all</span>
+        <span class="cell-trans">/ʃæl/</span>
+      </div>
+      <!-- 36. ʒ television – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">📺</span>
+        <span class="ipa-sym">ʒ</span>
+        <span class="cell-word">televi<span class="hl">si</span>on</span>
+        <span class="cell-trans">/ˈtelɪvɪʒn/</span>
+      </div>
+    </div>
+
+    <!-- ROW 3: m n ŋ h l r w j -->
+    <div class="cons-row" style="border-bottom:none;">
+      <!-- 37. m man – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">🧍</span>
+        <span class="ipa-sym">m</span>
+        <span class="cell-word"><span class="hl">m</span>an</span>
+        <span class="cell-trans">/mæn/</span>
+      </div>
+      <!-- 38. n now – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">🕐</span>
+        <span class="ipa-sym">n</span>
+        <span class="cell-word"><span class="hl">n</span>ow</span>
+        <span class="cell-trans">/naʊ/</span>
+      </div>
+      <!-- 39. ŋ sing – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">🎵</span>
+        <span class="ipa-sym">ŋ</span>
+        <span class="cell-word">si<span class="hl">ng</span></span>
+        <span class="cell-trans">/sɪŋ/</span>
+      </div>
+      <!-- 40. h hat – UNVOICED -->
+      <div class="cell cc unvoiced">
+        <span class="cell-emoji">🎩</span>
+        <span class="ipa-sym">h</span>
+        <span class="cell-word"><span class="hl">h</span>at</span>
+        <span class="cell-trans">/hæt/</span>
+      </div>
+      <!-- 41. l love – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">❤️</span>
+        <span class="ipa-sym">l</span>
+        <span class="cell-word"><span class="hl">l</span>ove</span>
+        <span class="cell-trans">/lʌv/</span>
+      </div>
+      <!-- 42. r red – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">🔴</span>
+        <span class="ipa-sym">r</span>
+        <span class="cell-word"><span class="hl">r</span>ed</span>
+        <span class="cell-trans">/red/</span>
+      </div>
+      <!-- 43. w wet – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">💧</span>
+        <span class="ipa-sym">w</span>
+        <span class="cell-word"><span class="hl">w</span>et</span>
+        <span class="cell-trans">/wet/</span>
+      </div>
+      <!-- 44. j yes – VOICED -->
+      <div class="cell cc voiced">
+        <span class="cell-emoji">✅</span>
+        <span class="ipa-sym">j</span>
+        <span class="cell-word"><span class="hl">y</span>es</span>
+        <span class="cell-trans">/jes/</span>
+      </div>
+    </div>
+
+  </div><!-- /chart-body consonants -->
+</div><!-- /chart-section consonants -->
+
+<div class="neon-sep"></div>
+
+<!-- ===== AVATAR + ALPHABET WALL ===== -->
+<div class="avatar-section">
+
+  <!-- LEFT: Alphabet wall (Stranger Things) -->
+  <div class="alpha-wall">
+    <div style="font-family:'VT323',monospace;font-size:0.9rem;color:var(--yellow-neon);letter-spacing:0.2em;width:100%;margin-bottom:6px;text-shadow:0 0 10px var(--yellow-glow);">☽ HAWKINS ALPHABET WALL ☾</div>
+    <!-- Letters A–Z with some lit up spelling IPA -->
+    <span class="alpha-letter lit-r">A</span><span class="alpha-letter">B</span><span class="alpha-letter lit-y">C</span><span class="alpha-letter">D</span><span class="alpha-letter lit-g">E</span>
+    <span class="alpha-letter">F</span><span class="alpha-letter lit-b">G</span><span class="alpha-letter">H</span><span class="alpha-letter lit-r">I</span><span class="alpha-letter">J</span>
+    <span class="alpha-letter lit-y">K</span><span class="alpha-letter">L</span><span class="alpha-letter lit-g">M</span><span class="alpha-letter">N</span><span class="alpha-letter lit-r">O</span>
+    <span class="alpha-letter">P</span><span class="alpha-letter lit-b">Q</span><span class="alpha-letter">R</span><span class="alpha-letter lit-y">S</span><span class="alpha-letter">T</span>
+    <span class="alpha-letter lit-r">U</span><span class="alpha-letter">V</span><span class="alpha-letter lit-g">W</span><span class="alpha-letter">X</span><span class="alpha-letter lit-b">Y</span><span class="alpha-letter">Z</span>
+    <!-- Second row for phonemes -->
+    <div style="width:100%;height:1px;background:rgba(255,255,255,0.1);margin:6px 0;"></div>
+    <div style="font-family:'VT323',monospace;font-size:0.75rem;color:#666;letter-spacing:0.1em;width:100%;">[ PHONEME REFERENCE ]</div>
+    <span class="alpha-letter lit-b" style="font-size:0.8rem;">iː</span>
+    <span class="alpha-letter lit-r" style="font-size:0.8rem;">ɪ</span>
+    <span class="alpha-letter lit-y" style="font-size:0.8rem;">ʊ</span>
+    <span class="alpha-letter lit-g" style="font-size:0.8rem;">uː</span>
+    <span class="alpha-letter lit-r" style="font-size:0.8rem;">e</span>
+    <span class="alpha-letter lit-b" style="font-size:0.8rem;">ə</span>
+    <span class="alpha-letter lit-y" style="font-size:0.8rem;">ɜː</span>
+    <span class="alpha-letter lit-g" style="font-size:0.8rem;">ɔː</span>
+    <span class="alpha-letter lit-r" style="font-size:0.8rem;">æ</span>
+    <span class="alpha-letter lit-b" style="font-size:0.8rem;">ʌ</span>
+    <span class="alpha-letter lit-y" style="font-size:0.8rem;">ɑː</span>
+    <span class="alpha-letter lit-g" style="font-size:0.8rem;">ɒ</span>
+  </div>
+
+  <!-- CENTER: Avatar polaroid -->
+  <div class="avatar-frame-outer">
+    <div class="polaroid">
+      <div class="polaroid-tape"></div>
+      <!-- AVATAR SVG - cartoon of the person in photo -->
+      <svg width="150" height="195" viewBox="0 0 150 195">
+        <!-- Background light burst (flashlight) -->
+        <defs>
+          <radialGradient id="flashGlow" cx="75" cy="175" r="60">
+            <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#ffcc00" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="skinGrad" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#d4956a"/>
+            <stop offset="100%" stop-color="#b87040"/>
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="150" height="195" fill="#f5eedc"/>
+        <!-- Subtle bg tint -->
+        <rect x="0" y="0" width="150" height="195" fill="rgba(255,204,0,0.05)"/>
+
+        <!-- LEGS -->
+        <rect x="52" y="148" width="16" height="36" rx="5" fill="#c8956c"/>
+        <rect x="82" y="148" width="16" height="36" rx="5" fill="#c8956c"/>
+        <!-- Shoes -->
+        <rect x="48" y="178" width="24" height="10" rx="4" fill="#1a1a1a"/>
+        <rect x="78" y="178" width="24" height="10" rx="4" fill="#1a1a1a"/>
+        <!-- Shoe strap -->
+        <rect x="50" y="176" width="20" height="3" rx="1" fill="#333"/>
+        <rect x="80" y="176" width="20" height="3" rx="1" fill="#333"/>
+
+        <!-- SKIRT -->
+        <path d="M42,130 Q50,155 75,158 Q100,155 108,130 Z" fill="#2a2a2a"/>
+        <path d="M44,132 Q52,152 75,154 Q98,152 106,132" fill="none" stroke="#444" stroke-width="0.5"/>
+
+        <!-- BODY / SHIRT -->
+        <rect x="40" y="90" width="70" height="48" rx="6" fill="#1e1e1e"/>
+        <!-- White stripes on shirt -->
+        <rect x="40" y="96" width="70" height="4" rx="1" fill="white" opacity="0.85"/>
+        <rect x="40" y="105" width="70" height="4" rx="1" fill="white" opacity="0.85"/>
+        <rect x="40" y="114" width="70" height="4" rx="1" fill="white" opacity="0.85"/>
+        <rect x="40" y="123" width="70" height="4" rx="1" fill="white" opacity="0.85"/>
+        <!-- Shirt buttons -->
+        <circle cx="75" cy="92" r="2" fill="#333" stroke="#555" stroke-width="0.5"/>
+        <circle cx="75" cy="100" r="2" fill="#333" stroke="#555" stroke-width="0.5"/>
+        <circle cx="75" cy="108" r="2" fill="#333" stroke="#555" stroke-width="0.5"/>
+        <!-- Arms -->
+        <rect x="22" y="90" width="22" height="38" rx="8" fill="#1e1e1e"/>
+        <rect x="106" y="90" width="22" height="38" rx="8" fill="#1e1e1e"/>
+        <!-- Arm stripes -->
+        <rect x="22" y="98" width="22" height="3" fill="white" opacity="0.85"/>
+        <rect x="22" y="108" width="22" height="3" fill="white" opacity="0.85"/>
+        <rect x="106" y="98" width="22" height="3" fill="white" opacity="0.85"/>
+        <rect x="106" y="108" width="22" height="3" fill="white" opacity="0.85"/>
+        <!-- Hands -->
+        <ellipse cx="33" cy="132" rx="10" ry="7" fill="#c8956c"/>
+        <ellipse cx="117" cy="132" rx="10" ry="7" fill="#c8956c"/>
+        <!-- Ring on hand -->
+        <rect x="110" y="130" width="8" height="4" rx="2" fill="white" opacity="0.9"/>
+
+        <!-- NECK -->
+        <rect x="63" y="76" width="24" height="18" rx="6" fill="url(#skinGrad)"/>
+
+        <!-- HEAD -->
+        <ellipse cx="75" cy="55" rx="32" ry="34" fill="url(#skinGrad)"/>
+
+        <!-- HAIR - dark, pulled back sleek -->
+        <ellipse cx="75" cy="30" rx="32" ry="20" fill="#1a1010"/>
+        <rect x="43" y="30" width="8" height="34" rx="4" fill="#1a1010"/>
+        <rect x="99" y="30" width="8" height="34" rx="4" fill="#1a1010"/>
+        <!-- Hair top shape -->
+        <path d="M43,34 Q55,18 75,16 Q95,18 107,34 Q105,24 75,20 Q45,24 43,34Z" fill="#0d0808"/>
+        <!-- Hair pulled back detail -->
+        <path d="M103,30 Q118,36 116,52" stroke="#1a1010" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- Small bun/ponytail -->
+        <ellipse cx="112" cy="36" rx="9" ry="6" fill="#1a1010"/>
+
+        <!-- EYES -->
+        <ellipse cx="62" cy="55" rx="7" ry="6" fill="white"/>
+        <ellipse cx="88" cy="55" rx="7" ry="6" fill="white"/>
+        <!-- Iris -->
+        <circle cx="63" cy="56" r="4" fill="#3a2010"/>
+        <circle cx="89" cy="56" r="4" fill="#3a2010"/>
+        <!-- Pupil -->
+        <circle cx="64" cy="57" r="2.2" fill="#0d0808"/>
+        <circle cx="90" cy="57" r="2.2" fill="#0d0808"/>
+        <!-- Shine -->
+        <circle cx="65" cy="55" r="1.2" fill="white"/>
+        <circle cx="91" cy="55" r="1.2" fill="white"/>
+        <!-- Eyelid lines -->
+        <path d="M55,52 Q62,49 69,52" stroke="#1a1010" stroke-width="1.5" fill="none"/>
+        <path d="M81,52 Q88,49 95,52" stroke="#1a1010" stroke-width="1.5" fill="none"/>
+        <!-- Eyelashes -->
+        <path d="M55,53 L53,51 M57,51 L56,49 M59,50 L58,48" stroke="#1a1010" stroke-width="0.8" fill="none"/>
+        <path d="M81,53 L79,51 M83,51 L82,49 M85,50 L84,48" stroke="#1a1010" stroke-width="0.8" fill="none"/>
+
+        <!-- EYEBROWS -->
+        <path d="M55,47 Q62,44 69,47" stroke="#1a1010" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M81,47 Q88,44 95,47" stroke="#1a1010" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+        <!-- NOSE -->
+        <path d="M72,58 Q70,67 66,70 Q72,72 78,70" stroke="#a06040" stroke-width="1.2" fill="none"/>
+
+        <!-- SMILE / MOUTH -->
+        <path d="M64,76 Q75,84 86,76" stroke="#cc6644" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M66,78 Q75,84 84,78" fill="rgba(200,80,60,0.3)"/>
+
+        <!-- FLASHLIGHT held in right hand -->
+        <rect x="120" y="115" width="12" height="30" rx="4" fill="#888"/>
+        <rect x="118" y="112" width="16" height="8" rx="3" fill="#aaa"/>
+        <ellipse cx="126" cy="110" rx="9" ry="7" fill="#ffcc00" opacity="0.85"/>
+        <!-- Light beam -->
+        <path d="M117,103 L108,80 M126,102 L126,75 M135,103 L144,80" stroke="#ffcc00" stroke-width="1" opacity="0.4"/>
+
+        <!-- ALPHABET LIGHT STRING across top -->
+        <path d="M0,12 Q25,20 50,12 Q75,20 100,12 Q125,20 150,12" stroke="#666" stroke-width="1.5" fill="none"/>
+        <!-- Bulbs on string -->
+        <rect x="20" y="8" width="8" height="5" rx="1" fill="#555"/>
+        <ellipse cx="24" cy="18" rx="6" ry="4" fill="#ff2222"/>
+        <rect x="68" y="8" width="8" height="5" rx="1" fill="#555"/>
+        <ellipse cx="72" cy="18" rx="6" ry="4" fill="#ffcc00"/>
+        <rect x="118" y="8" width="8" height="5" rx="1" fill="#555"/>
+        <ellipse cx="122" cy="18" rx="6" ry="4" fill="#22aaff"/>
+
+        <!-- IPA text label on shirt area -->
+        <text x="75" y="145" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.15)" font-family="monospace" letter-spacing="1">IPA</text>
+      </svg>
+      <div class="polaroid-caption">🔦 Your IPA Guide · Hawkins, 1983</div>
+    </div>
+
+    <!-- Badge below polaroid -->
+    <div style="background:rgba(255,34,34,0.15);border:1px solid rgba(255,34,34,0.4);padding:5px 14px;border-radius:3px;text-align:center;">
+      <div style="font-family:'VT323',monospace;font-size:1.1rem;color:var(--yellow-neon);text-shadow:0 0 8px var(--yellow-glow);letter-spacing:0.15em;">LEVEL 11 LINGUIST</div>
+      <div style="font-family:'Oswald',sans-serif;font-size:0.55rem;color:#aaa;letter-spacing:0.15em;">HAWKINS PHONETICS CLUB</div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Credits and Upside Down text -->
+  <div class="credits-panel">
+    <div class="credits-title">☽ CREDITS ☾</div>
+    <div class="credits-line" style="color:#777;">─────────────────</div>
+    <div class="credits-line">44 Phonemes · RP English</div>
+    <div class="credits-line">Adrian Underhill Layout</div>
+    <div class="credits-line">Adapted · EnglishClub.com</div>
+    <div class="credits-line" style="color:#777;">─────────────────</div>
+    <div class="credits-line" style="margin-top:8px;color:#aaa;">🎮 Stranger Things™</div>
+    <div class="credits-line" style="color:#666;font-size:0.55rem;">Netflix · Duffer Brothers</div>
+    <div class="credits-line" style="color:#666;font-size:0.55rem;">Fan-made educational chart</div>
+    <div class="credits-line" style="color:#777;margin-top:8px;">─────────────────</div>
+    <!-- Upside Down text as Easter egg -->
+    <div style="margin-top:10px;text-align:right;">
+      <div style="font-family:'VT323',monospace;font-size:0.7rem;color:#555;letter-spacing:0.1em;">[ UPSIDE DOWN ]</div>
+      <div class="upside-down-text">IPA CHART</div>
+    </div>
+    <!-- DND monster silhouette -->
+    <svg width="80" height="60" viewBox="0 0 80 60" style="margin-top:8px;opacity:0.25;display:block;margin-left:auto;">
+      <path d="M40,55 Q20,45 15,30 Q10,15 20,10 Q28,5 32,12 Q35,5 40,8 Q45,5 48,12 Q52,5 60,10 Q70,15 65,30 Q60,45 40,55Z" fill="#ff2222"/>
+      <path d="M20,10 Q15,2 10,5" stroke="#ff2222" stroke-width="2" fill="none"/>
+      <path d="M60,10 Q65,2 70,5" stroke="#ff2222" stroke-width="2" fill="none"/>
+      <path d="M28,8 Q26,0 22,2" stroke="#ff2222" stroke-width="1.5" fill="none"/>
+      <path d="M52,8 Q54,0 58,2" stroke="#ff2222" stroke-width="1.5" fill="none"/>
+      <circle cx="32" cy="22" r="4" fill="#0d0808"/>
+      <circle cx="48" cy="22" r="4" fill="#0d0808"/>
+    </svg>
+  </div>
+
+</div><!-- /avatar-section -->
+
+</div><!-- /poster-inner -->
+
+<!-- ===== FOOTER STRIP ===== -->
+<div class="footer-strip">
+  <div>The 44 phonemes of Received Pronunciation · Based on the popular Adrian Underhill layout</div>
+  <div class="footer-brand">★ STRANGER THINGS EDITION ★</div>
+  <div>Adapted by EnglishClub.com · Classroom educational use · Hawkins, Indiana 1983</div>
+</div>
+
+</div><!-- /poster -->
+</body>
+</html>
